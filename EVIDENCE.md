@@ -46,6 +46,7 @@ Simulated data is a deliberate choice for methodology benchmarks: you can only m
 | Repository | What it demonstrates | Data | Level | Key artefact |
 | :--- | :--- | :--- | :---: | :--- |
 | [`herg-qsar-scaffold-split`](https://github.com/seren-aitchison/herg-qsar-scaffold-split) | hERG (CHEMBL240) pIC₅₀ QSAR with Morgan fingerprints; random split vs. Bemis–Murcko scaffold split; the honest generalisation gap on held-out chemistry | Real (ChEMBL, 9,778 molecules) | **L4** | [`scaffold_vs_random_performance.csv`](https://github.com/seren-aitchison/herg-qsar-scaffold-split/blob/main/results/scaffold_vs_random_performance.csv) |
+| [`herg-gnn-vs-fingerprints`](https://github.com/seren-aitchison/herg-gnn-vs-fingerprints) | Graph isomorphism network vs Morgan-fingerprint random forest on the same hERG molecules and splits; fair training with scaffold-disjoint early stopping | Real (ChEMBL, 9,778 molecules) | **L4** | [`model_comparison.csv`](https://github.com/seren-aitchison/herg-gnn-vs-fingerprints/blob/main/results/model_comparison.csv) |
 
 ## Bioconductor
 
