@@ -57,9 +57,9 @@ Audited automatically by [`polyglot-reproducible-benchmark-hub`](https://github.
 | Runner script | ✅ all except `computational-biology-ml-portfolio` |
 | Committed results | ✅ |
 | Baselines in metrics tables | ✅ flagship R pipelines |
-| Fixed seeds | ✅ flagship R pipelines |
-| Licence | ⏳ being added |
-| Pinned environment | ⏳ being added |
-| CI workflow | ⏳ being added |
+| Fixed seeds | ✅ every repository that simulates data |
+| Licence | ✅ MIT, all 32 active repositories |
+| Pinned environment | 🟡 dependency manifests (`DESCRIPTION`) in flagship repositories; exact lockfiles planned |
+| CI workflow | ✅ flagship repositories re-run the full pipeline on every push |
 | Tests | ✅ claim tests run in CI against regenerated results (flagship repositories) |
-| `CITATION.cff` | ⏳ being added |
+| `CITATION.cff` | ✅ all 32 active repositories |
