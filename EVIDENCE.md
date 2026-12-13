@@ -47,6 +47,7 @@ Simulated data is a deliberate choice for methodology benchmarks: you can only m
 | :--- | :--- | :--- | :---: | :--- |
 | [`herg-qsar-scaffold-split`](https://github.com/seren-aitchison/herg-qsar-scaffold-split) | hERG (CHEMBL240) pIC₅₀ QSAR with Morgan fingerprints; random split vs. Bemis–Murcko scaffold split; the honest generalisation gap on held-out chemistry | Real (ChEMBL, 9,778 molecules) | **L4** | [`scaffold_vs_random_performance.csv`](https://github.com/seren-aitchison/herg-qsar-scaffold-split/blob/main/results/scaffold_vs_random_performance.csv) |
 | [`herg-gnn-vs-fingerprints`](https://github.com/seren-aitchison/herg-gnn-vs-fingerprints) | Graph isomorphism network vs Morgan-fingerprint random forest on the same hERG molecules and splits; fair training with scaffold-disjoint early stopping | Real (ChEMBL, 9,778 molecules) | **L4** | [`model_comparison.csv`](https://github.com/seren-aitchison/herg-gnn-vs-fingerprints/blob/main/results/model_comparison.csv) |
+| [`herg-conformal-prediction-under-shift`](https://github.com/seren-aitchison/herg-conformal-prediction-under-shift) | Split-conformal prediction intervals for hERG pIC₅₀; empirical coverage under exchangeable, distribution-shifted, and shift-matched calibration, averaged over five seeds | Real (ChEMBL, 9,778 molecules) | **L4** | [`conformal_coverage.csv`](https://github.com/seren-aitchison/herg-conformal-prediction-under-shift/blob/main/results/conformal_coverage.csv) |
 
 ## Bioconductor
 
