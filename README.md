@@ -1,55 +1,167 @@
 <div align="center">
 
 # Seren Aitchison
-**Computational Biology • Cheminformatics SAR • Reproducible Data & ML Pipelines**
 
-[![R](https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white)](https://github.com/seren-aitchison?tab=repositories&q=&type=&language=r)
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/seren-aitchison?tab=repositories&q=&type=&language=python)
-[![Bioconductor](https://img.shields.io/badge/Bioconductor-87B13F?style=for-the-badge&logo=r&logoColor=white)](https://github.com/seren-aitchison/polyglot-omics-sql-bioc-ml)
-[![SQL](https://img.shields.io/badge/SQL-025E8C?style=for-the-badge&logo=sqlite&logoColor=white)](https://github.com/seren-aitchison/sql-clinical-cohort-and-censoring)
+**Computational biology · Cheminformatics · Evaluation-first machine learning**
 
-*Medicinal Chemistry BSc building leakage-aware statistical models, structure–activity pipelines, and end-to-end multi-language workflows.*
+*Medicinal chemistry BSc, now building reproducible pipelines that test whether a model's reported performance holds up.*
+
+[Evidence ledger](EVIDENCE.md) · [Repository standard & integrity policy](STANDARDS.md) · [Research roadmap](ROADMAP.md)
 
 </div>
 
 ---
 
-### Core Architecture & Polyglot Stack
+### Research focus
 
-| Domain Track | Flagship Repositories | Key Methodological & Engineering Safeguards |
-| :--- | :--- | :--- |
-| **Polyglot Workflows** | [`polyglot-reproducible-benchmark-hub`](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub)<br>[`polyglot-omics-sql-bioc-ml`](https://github.com/seren-aitchison/polyglot-omics-sql-bioc-ml)<br>[`polyglot-sar-sql-py-r-pipeline`](https://github.com/seren-aitchison/polyglot-sar-sql-py-r-pipeline) | End-to-end `SQL` cohort/assay extraction $\rightarrow$ `Bioconductor` containers $\rightarrow$ `Python`/`R` cross-validated evaluation & automated manifest verification |
-| **Cheminformatics & SAR** | [`cheminformatics-sar-and-potency-ml`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml)<br>[`py-sar-group-cv-applicability-domain`](https://github.com/seren-aitchison/py-sar-group-cv-applicability-domain) | Chemical-series group CV (preventing analog leakage), 95th-percentile applicability domain (`AD`) audits, intra-series activity cliff detection |
-| **Pharmacogenomics & Biomarkers** | [`pharmacogenomics-drug-response-ml`](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml)<br>[`biomarker-evaluation-and-decision-auditing`](https://github.com/seren-aitchison/biomarker-evaluation-and-decision-auditing)<br>[`py-pharmacogenomics-calibration-nulls`](https://github.com/seren-aitchison/py-pharmacogenomics-calibration-nulls) | Fold-isolated preprocessing (`p > n`), Brier probability calibration, label-permutation null distributions, decision-curve net benefit |
-| **Single-Cell & Multi-Omics** | [`single-cell-expression-qc-and-clustering`](https://github.com/seren-aitchison/single-cell-expression-qc-and-clustering)<br>[`multi-omics-integration-and-biomarker-qc`](https://github.com/seren-aitchison/multi-omics-integration-and-biomarker-qc)<br>[`bioc-single-cell-sce-workflow`](https://github.com/seren-aitchison/bioc-single-cell-sce-workflow) | `SummarizedExperiment` & `SingleCellExperiment` QC, CP10k normalization, excess-variance HVGs, cross-layer concordance & BH FDR |
-| **Data Engineering & SQL** | [`sql-window-functions-and-ranking`](https://github.com/seren-aitchison/sql-window-functions-and-ranking)<br>[`sql-cv-fold-and-group-split-audit`](https://github.com/seren-aitchison/sql-cv-fold-and-group-split-audit)<br>[`sql-pipeline-run-telemetry-warehouse`](https://github.com/seren-aitchison/sql-pipeline-run-telemetry-warehouse) | Relational joins, partitioned window ranking, automated SQL group-fold leakage checks, deterministic CLI runners (`run_all.R` / `run_all.py`) |
+Most models in drug discovery and biology are not let down by the algorithm. They are let down by **the evaluation**: analogs leaking across folds, features screened before cross-validation, probabilities nobody calibrated, p-values never compared with a null distribution.
+
+Each repository here is a runnable pipeline (`run_all.R` / `run_all.py`). Each takes a scientific question from data to figures, and its results are committed so they can be checked. The common thread is **measuring how much of a result is real**.
+
+> **How to read this profile.** Every number below links to the CSV it came from. Each repository says whether its data is **real public data** or **simulated** for a controlled benchmark. Nothing here is a wet-lab or clinical claim.
 
 ---
 
-### Featured Quantitative Diagnostics
+### Headline findings
+
+| Question | Result | Evidence |
+| :--- | :--- | :--- |
+| How much does selecting features *before* CV inflate performance? | Leaky pipeline reports **R² = 0.09**. With selection done inside each fold, the true R² is **−0.25**: the leaky "signal" was entirely an artefact. | [`screening_leakage_optimism.csv`](https://github.com/seren-aitchison/statistical-methods-and-cv-bias-benchmark/blob/main/results/screening_leakage_optimism.csv) |
+| What does multiple-testing correction cost in power? | Unadjusted testing gives **37% false discoveries**. BH holds FDR at **4.5%** and keeps **85% power**. Bonferroni falls to **55% power**. | [`multiple_testing_benchmark.csv`](https://github.com/seren-aitchison/statistical-methods-and-cv-bias-benchmark/blob/main/results/multiple_testing_benchmark.csv) |
+| Can expression profiles classify tumour lineage across the **NCI-60** cell lines? | Nested, stratified CV multinomial ridge: **75% accuracy across 7 lineages**, against a 15% majority baseline. | [`nci60_cv_model_benchmark.csv`](https://github.com/seren-aitchison/bioinformatics-curve-model/blob/main/results/nci60_cv_model_benchmark.csv) |
+| How confident is an IC₅₀ estimate? | Bootstrap Hill fits (n≈250) separate wild-type IC₅₀ **11.4 [10.4–12.7]** from resistant **150.5 [141.9–159.1]**. | [`dose_response_bootstrap_ci.csv`](https://github.com/seren-aitchison/bioinformatics-curve-model/blob/main/results/dose_response_bootstrap_ci.csv) |
+| Does SAR potency prediction generalise to an **unseen chemical series**? | Series-held-out lasso: RMSE **0.74** against a 1.16 baseline. Active-hit F1 **0.80** against 0.71 for a majority classifier. | [`sar_group_cv_metrics.csv`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/blob/main/results/sar_group_cv_metrics.csv) · [`sar_active_hit_classification.csv`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/blob/main/results/sar_active_hit_classification.csv) |
+| Does integrating omics layers help? | RNA + protein concatenation: R² **0.50**, against 0.43 (RNA only) and 0.39 (protein only). | [`single_vs_concatenated_cv.csv`](https://github.com/seren-aitchison/multi-omics-integration-and-biomarker-qc/blob/main/results/single_vs_concatenated_cv.csv) |
+| Is a clinical risk model better than chance *and* better than prevalence? | It beats a permutation null (p = 0.02) but only **just** clears the prevalence baseline (74.1% vs 72.4%). The repository reports this plainly rather than presenting the raw accuracy alone. | [`permutation_null_summary.csv`](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml/blob/main/results/permutation_null_summary.csv) |
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <strong>Chemical-Series Group CV & Applicability Domain</strong><br>
-      <img src="https://raw.githubusercontent.com/seren-aitchison/cheminformatics-sar-and-potency-ml/main/results/sar_group_cv_rmse.png" alt="Group CV RMSE" width="100%"/>
+      <strong>Feature-screening leakage: reported vs true error</strong><br>
+      <img src="https://raw.githubusercontent.com/seren-aitchison/statistical-methods-and-cv-bias-benchmark/main/results/screening_leakage_rmse.png" alt="Leaky versus nested feature screening RMSE" width="100%"/>
     </td>
     <td align="center" width="50%">
-      <strong>Polyglot Omics Permutation Null Benchmark</strong><br>
-      <img src="https://raw.githubusercontent.com/seren-aitchison/polyglot-omics-sql-bioc-ml/main/results/polyglot_omics_permutation_null.png" alt="Permutation Null" width="100%"/>
+      <strong>Chemical-series group CV vs random CV</strong><br>
+      <img src="https://raw.githubusercontent.com/seren-aitchison/cheminformatics-sar-and-potency-ml/main/results/sar_group_vs_random_cv.png" alt="Group versus random cross-validation" width="100%"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>NCI-60 lineage classification (real data)</strong><br>
+      <img src="https://raw.githubusercontent.com/seren-aitchison/bioinformatics-curve-model/main/results/nci60_ridge_confusion_matrix.png" alt="NCI-60 out-of-fold confusion matrix" width="100%"/>
+    </td>
+    <td align="center" width="50%">
+      <strong>Bootstrap IC₅₀ uncertainty</strong><br>
+      <img src="https://raw.githubusercontent.com/seren-aitchison/bioinformatics-curve-model/main/results/dose_response_bootstrap_ic50.png" alt="Bootstrap IC50 confidence intervals" width="100%"/>
     </td>
   </tr>
 </table>
 
 ---
 
-### GitHub Telemetry & Language Distribution
+### Explore by field
+
+<table>
+<tr>
+<td valign="top" width="33%">
+
+**💊 Drug discovery & cheminformatics**
+- [`cheminformatics-sar-and-potency-ml`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml): series-grouped CV, applicability domain, activity cliffs
+- [`py-sar-group-cv-applicability-domain`](https://github.com/seren-aitchison/py-sar-group-cv-applicability-domain): the same ideas in Python
+- [`target-prioritization-and-pathway-scoring`](https://github.com/seren-aitchison/target-prioritization-and-pathway-scoring): multi-evidence target ranking with weight-sensitivity analysis
+- [`sql-screening-assay-and-potency-qc`](https://github.com/seren-aitchison/sql-screening-assay-and-potency-qc)
+
+</td>
+<td valign="top" width="33%">
+
+**🧬 Genomics & transcriptomics**
+- [`bioinformatics-curve-model`](https://github.com/seren-aitchison/bioinformatics-curve-model): NCI-60 PCA, differential expression, nested-CV classifiers, Hill fits
+- [`single-cell-expression-qc-and-clustering`](https://github.com/seren-aitchison/single-cell-expression-qc-and-clustering): QC → HVG → PCA → clusters → markers → ORA
+- [`multi-omics-integration-and-biomarker-qc`](https://github.com/seren-aitchison/multi-omics-integration-and-biomarker-qc)
+- [`gwas-real-gene-annotation`](https://github.com/seren-aitchison/gwas-real-gene-annotation): variant → gene mapping through Ensembl REST
+- Bioconductor set: [`SummarizedExperiment`](https://github.com/seren-aitchison/bioc-summarized-experiment-qc) · [`DE + FDR`](https://github.com/seren-aitchison/bioc-differential-expression-fdr) · [`SCE`](https://github.com/seren-aitchison/bioc-single-cell-sce-workflow) · [`GenomicRanges`](https://github.com/seren-aitchison/bioc-genomic-ranges-and-intervals) · [`pathways`](https://github.com/seren-aitchison/bioc-pathway-enrichment-benchmark)
+
+</td>
+<td valign="top" width="33%">
+
+**🏥 Clinical & biomarker statistics**
+- [`pharmacogenomics-drug-response-ml`](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml): NCCTG lung cohort, Kaplan–Meier, Cox, calibration, permutation nulls
+- [`biomarker-evaluation-and-decision-auditing`](https://github.com/seren-aitchison/biomarker-evaluation-and-decision-auditing): ROC/PR, calibration, decision-curve net benefit
+- [`sql-clinical-cohort-and-censoring`](https://github.com/seren-aitchison/sql-clinical-cohort-and-censoring)
+- [`sql-biomarker-threshold-decision-tables`](https://github.com/seren-aitchison/sql-biomarker-threshold-decision-tables)
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**📐 Statistical methodology**
+- [`statistical-methods-and-cv-bias-benchmark`](https://github.com/seren-aitchison/statistical-methods-and-cv-bias-benchmark): leakage, FDR vs power, learning curves, fold-count variance
+- [`py-multiple-testing-and-cv-bias-sim`](https://github.com/seren-aitchison/py-multiple-testing-and-cv-bias-sim)
+- [`py-pharmacogenomics-calibration-nulls`](https://github.com/seren-aitchison/py-pharmacogenomics-calibration-nulls)
+
+</td>
+<td valign="top">
+
+**🗄️ Data engineering & SQL**
+- [`sql-cv-fold-and-group-split-audit`](https://github.com/seren-aitchison/sql-cv-fold-and-group-split-audit): leakage checks written in SQL
+- [`sql-window-functions-and-ranking`](https://github.com/seren-aitchison/sql-window-functions-and-ranking)
+- [`sql-multi-omics-sample-joins`](https://github.com/seren-aitchison/sql-multi-omics-sample-joins)
+- [`sql-pipeline-run-telemetry-warehouse`](https://github.com/seren-aitchison/sql-pipeline-run-telemetry-warehouse)
+
+</td>
+<td valign="top">
+
+**⚙️ Polyglot pipelines & reproducibility**
+- [`polyglot-sar-sql-py-r-pipeline`](https://github.com/seren-aitchison/polyglot-sar-sql-py-r-pipeline): SQL → Python → R in one run
+- [`polyglot-omics-sql-bioc-ml`](https://github.com/seren-aitchison/polyglot-omics-sql-bioc-ml)
+- [`polyglot-reproducible-benchmark-hub`](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub): checks **every repository** for a README, a runner, results and sync state
+- [`py-reproducible-pipeline-runner`](https://github.com/seren-aitchison/py-reproducible-pipeline-runner) · [`bioc-reproducible-workflow-audit`](https://github.com/seren-aitchison/bioc-reproducible-workflow-audit)
+
+</td>
+</tr>
+</table>
+
+The complete catalogue, with data provenance and an evidence level for every repository, is in **[EVIDENCE.md](EVIDENCE.md)**.
+
+---
+
+### Methods I use deliberately
+
+| Practice | Where you can see it |
+| :--- | :--- |
+| **Group-aware splitting** by chemical series, patient or batch | [SAR group CV](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/blob/main/scripts/04_group_vs_random_cv_leakage.R) · [SQL split audit](https://github.com/seren-aitchison/sql-cv-fold-and-group-split-audit) |
+| **Preprocessing fit inside folds** (imputation, scaling, feature selection) | [Leakage benchmark](https://github.com/seren-aitchison/statistical-methods-and-cv-bias-benchmark/blob/main/scripts/02_leakage_screening_optimism.R) |
+| **Baselines in every table**: majority class, training mean, prevalence | Every `*_metrics.csv` file |
+| **Empirical null distributions** from label permutation | [Permutation null](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml/blob/main/scripts/06_permutation_null_benchmark.R) |
+| **Calibration and decision analysis**, not just AUC | [Calibration & net benefit](https://github.com/seren-aitchison/biomarker-evaluation-and-decision-auditing) |
+| **Uncertainty reported as intervals**, from the bootstrap | [IC₅₀ bootstrap](https://github.com/seren-aitchison/bioinformatics-curve-model/blob/main/scripts/10_dose_response_bootstrap_ic50.R) · [Lasso stability](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/blob/main/scripts/05_bootstrap_descriptor_stability.R) |
+| **Applicability domain**: the model says when a molecule is out of scope | [AD audit](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/blob/main/scripts/08_ad_error_and_series_generalization_audit.R) |
+
+---
+
+### Toolkit, with the evidence behind it
+
+| | Used in |
+| :--- | :--- |
+| **R**: `glmnet`, `survival`, `nls`, base stats | 8 flagship pipelines ([list](EVIDENCE.md#r-pipelines)) |
+| **Bioconductor**: `SummarizedExperiment`, `SingleCellExperiment`, `GenomicRanges` | 7 repositories ([list](EVIDENCE.md#bioconductor)) |
+| **Python**: pipeline ports, runners, Ensembl REST client | 7 ports plus the polyglot runners ([list](EVIDENCE.md#python)) |
+| **SQL**: joins, window functions, cohort logic | 7 repositories ([list](EVIDENCE.md#sql)) |
+| **Public data and APIs**: NCI-60, NCCTG lung, Ensembl REST | [Data provenance](EVIDENCE.md#data-provenance) |
+
+---
+
+### Currently building
+
+The next stage moves from statistical ML into **deep learning on molecules and sequences**: real ChEMBL bioactivity with RDKit features, graph neural networks for molecular property prediction, and protein language-model embeddings. Each will follow the same evaluation standard. Progress and order are tracked openly in **[ROADMAP.md](ROADMAP.md)**. Nothing there is listed as done until a repository exists.
+
+---
 
 <div align="center">
-  <img height="165em" src="https://github-readme-stats.vercel.app/api?username=seren-aitchison&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true" />
-  <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=seren-aitchison&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" />
-</div>
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=seren-aitchison&theme=tokyo-night&hide_border=true&area=true" width="95%" />
+**Background:** BSc Medicinal Chemistry
+
+<sub>This profile follows its own [integrity policy](STANDARDS.md#research-integrity-policy): claims link to evidence, simulated data is labelled, and limitations are stated.</sub>
+
 </div>
