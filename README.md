@@ -18,7 +18,7 @@ Most models in drug discovery and biology are not let down by the algorithm. The
 
 Each repository here is a runnable pipeline (`run_all.R` / `run_all.py`). Each takes a scientific question from data to figures, and its results are committed so they can be checked. The common thread is **measuring how much of a result is real**.
 
-> **How to read this profile.** Every number below links to the CSV it came from. Each repository says whether its data is **real public data** or **simulated** for a controlled benchmark. Nothing here is a wet-lab or clinical claim.
+> **How to read this profile.** Every number below links to the CSV it came from, and each flagship repository re-runs its pipeline and tests these claims on every push. Each repository says whether its data is **real public data** or **simulated** for a controlled benchmark. Nothing here is a wet-lab or clinical claim.
 
 ---
 

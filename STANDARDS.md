@@ -59,5 +59,5 @@ repo/
 | Licence | ⏳ being added |
 | Pinned environment | ⏳ being added |
 | CI workflow | ⏳ being added |
-| Tests | ⏳ being added |
+| Tests | ✅ claim tests run in CI against regenerated results (flagship repositories) |
 | `CITATION.cff` | ⏳ being added |
