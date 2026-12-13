@@ -49,6 +49,8 @@ repo/
 
 ## Current compliance
 
+Audited automatically by [`polyglot-reproducible-benchmark-hub`](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub), which checks every repository through the GitHub API on every push and every Monday. See the [latest audit](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub/blob/main/results/portfolio_compliance.md).
+
 | Requirement | Status |
 | :--- | :--- |
 | README with question, method, results | ✅ all analysis repositories |

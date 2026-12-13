@@ -84,7 +84,7 @@ Simulated data is a deliberate choice for methodology benchmarks: you can only m
 | :--- | :--- | :---: |
 | [`polyglot-sar-sql-py-r-pipeline`](https://github.com/seren-aitchison/polyglot-sar-sql-py-r-pipeline) | SQL extraction → Python AD → R group CV, one runner | L3 |
 | [`polyglot-omics-sql-bioc-ml`](https://github.com/seren-aitchison/polyglot-omics-sql-bioc-ml) | SQL joins → Bioconductor `SummarizedExperiment` → R model with LOO + permutation null | L3 |
-| [`polyglot-reproducible-benchmark-hub`](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub) | Checks every repository for README, runner, results and git sync | L3 |
+| [`polyglot-reproducible-benchmark-hub`](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub) | Audits all 33 repositories through the GitHub API against the repository standard; CI fails if a flagship repository falls below it | L3 |
 
 ---
 
@@ -93,4 +93,4 @@ Simulated data is a deliberate choice for methodology benchmarks: you can only m
 Openly listed, because an evidence ledger that hides its weak spots is not one.
 
 - **`computational-biology-ml-portfolio`** has no runner and is superseded by this profile.
-- Repository-wide gaps (CI, lockfiles, licences) are tracked in [STANDARDS.md](STANDARDS.md#current-compliance).
+- Repository-wide gaps (CI, lockfiles, licences) are tracked in [STANDARDS.md](STANDARDS.md#current-compliance) and audited automatically by the [hub](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub/blob/main/results/portfolio_compliance.md).

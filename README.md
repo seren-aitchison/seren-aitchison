@@ -116,7 +116,7 @@ Each repository here is a runnable pipeline (`run_all.R` / `run_all.py`). Each t
 **⚙️ Polyglot pipelines & reproducibility**
 - [`polyglot-sar-sql-py-r-pipeline`](https://github.com/seren-aitchison/polyglot-sar-sql-py-r-pipeline): SQL → Python → R in one run
 - [`polyglot-omics-sql-bioc-ml`](https://github.com/seren-aitchison/polyglot-omics-sql-bioc-ml)
-- [`polyglot-reproducible-benchmark-hub`](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub): checks **every repository** for a README, a runner, results and sync state
+- [`polyglot-reproducible-benchmark-hub`](https://github.com/seren-aitchison/polyglot-reproducible-benchmark-hub): audits **every repository** through the GitHub API against the [repository standard](STANDARDS.md), on every push and weekly
 - [`py-reproducible-pipeline-runner`](https://github.com/seren-aitchison/py-reproducible-pipeline-runner) · [`bioc-reproducible-workflow-audit`](https://github.com/seren-aitchison/bioc-reproducible-workflow-audit)
 
 </td>
