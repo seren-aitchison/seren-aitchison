@@ -31,6 +31,7 @@ Each repository here is a runnable pipeline (`run_all.R` / `run_all.py`). Each t
 | Can expression profiles classify tumour lineage across the **NCI-60** cell lines? | Nested, stratified CV multinomial ridge: **75% accuracy across 7 lineages**, against a 15% majority baseline. | [`nci60_cv_model_benchmark.csv`](https://github.com/seren-aitchison/bioinformatics-curve-model/blob/main/results/nci60_cv_model_benchmark.csv) |
 | How confident is an IC₅₀ estimate? | Bootstrap Hill fits (n≈250) separate wild-type IC₅₀ **11.4 [10.4–12.7]** from resistant **150.5 [141.9–159.1]**. | [`dose_response_bootstrap_ci.csv`](https://github.com/seren-aitchison/bioinformatics-curve-model/blob/main/results/dose_response_bootstrap_ci.csv) |
 | Does SAR potency prediction generalise to an **unseen chemical series**? | Series-held-out lasso: RMSE **0.74** against a 1.16 baseline. Active-hit F1 **0.80** against 0.71 for a majority classifier. | [`sar_group_cv_metrics.csv`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/blob/main/results/sar_group_cv_metrics.csv) · [`sar_active_hit_classification.csv`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml/blob/main/results/sar_active_hit_classification.csv) |
+| Does a hERG safety model survive **new chemistry**, not just new compounds? | On **9,778 real ChEMBL inhibitors**, a random split reports R² **0.58**; holding out whole scaffolds gives the honest **0.46** (Spearman 0.70 → 0.61). The random split flatters the model. | [`scaffold_vs_random_performance.csv`](https://github.com/seren-aitchison/herg-qsar-scaffold-split/blob/main/results/scaffold_vs_random_performance.csv) |
 | Does integrating omics layers help? | RNA + protein concatenation: R² **0.50**, against 0.43 (RNA only) and 0.39 (protein only). | [`single_vs_concatenated_cv.csv`](https://github.com/seren-aitchison/multi-omics-integration-and-biomarker-qc/blob/main/results/single_vs_concatenated_cv.csv) |
 | Does ECOG performance status stratify survival in the **NCCTG lung** cohort? | Log-rank χ² = 16.0, **p = 6.5 × 10⁻⁵**. Out-of-fold Cox C-index **0.61** (multivariable). | [`km_ecog_logrank_test.csv`](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml/blob/main/results/km_ecog_logrank_test.csv) · [`cv_survival_concordance.csv`](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml/blob/main/results/cv_survival_concordance.csv) |
 | Is a clinical risk model better than chance *and* better than prevalence? | It beats a permutation null (p = 0.02) but only **just** clears the prevalence baseline (74.1% vs 72.4%). The repository reports this plainly rather than presenting the raw accuracy alone. | [`permutation_null_summary.csv`](https://github.com/seren-aitchison/pharmacogenomics-drug-response-ml/blob/main/results/permutation_null_summary.csv) |
@@ -67,6 +68,7 @@ Each repository here is a runnable pipeline (`run_all.R` / `run_all.py`). Each t
 <td valign="top" width="33%">
 
 **💊 Drug discovery & cheminformatics**
+- [`herg-qsar-scaffold-split`](https://github.com/seren-aitchison/herg-qsar-scaffold-split): **real ChEMBL hERG data** — scaffold vs random generalisation on a cardiotoxicity anti-target
 - [`cheminformatics-sar-and-potency-ml`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml): series-grouped CV, applicability domain, activity cliffs
 - [`py-sar-group-cv-applicability-domain`](https://github.com/seren-aitchison/py-sar-group-cv-applicability-domain): the same ideas in Python
 - [`target-prioritization-and-pathway-scoring`](https://github.com/seren-aitchison/target-prioritization-and-pathway-scoring): multi-evidence target ranking with weight-sensitivity analysis
@@ -155,7 +157,7 @@ The complete catalogue, with data provenance and an evidence level for every rep
 
 ### Currently building
 
-The next stage moves from statistical ML into **deep learning on molecules and sequences**: real ChEMBL bioactivity with RDKit features, graph neural networks for molecular property prediction, and protein language-model embeddings. Each will follow the same evaluation standard. Progress and order are tracked openly in **[ROADMAP.md](ROADMAP.md)**. Nothing there is listed as done until a repository exists.
+The first real-chemistry study is now live: [`herg-qsar-scaffold-split`](https://github.com/seren-aitchison/herg-qsar-scaffold-split) uses real ChEMBL hERG bioactivity with RDKit fingerprints and scaffold-based validation, showing how a random split overstates generalisation. The next stage moves into **deep learning on molecules and sequences**: graph neural networks for molecular property prediction and protein language-model embeddings. Each will follow the same evaluation standard. Progress and order are tracked openly in **[ROADMAP.md](ROADMAP.md)**. Nothing there is listed as done until a repository exists.
 
 ---
 

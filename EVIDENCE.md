@@ -41,6 +41,12 @@ Simulated data is a deliberate choice for methodology benchmarks: you can only m
 | [`single-cell-expression-qc-and-clustering`](https://github.com/seren-aitchison/single-cell-expression-qc-and-clustering) | Cell QC, CP10k, HVG, PCA, Ward clustering, markers + BH, WSS sweep, purity, ORA | Simulated (600 cells) | **L3** | [`sc_qc_summary.csv`](https://github.com/seren-aitchison/single-cell-expression-qc-and-clustering/blob/main/results/sc_qc_summary.csv) |
 | [`target-prioritization-and-pathway-scoring`](https://github.com/seren-aitchison/target-prioritization-and-pathway-scoring) | Multi-criteria target scoring, weight-scheme rank sensitivity, pathway ORA | Simulated | **L3** | [`target_weight_sensitivity.csv`](https://github.com/seren-aitchison/target-prioritization-and-pathway-scoring/blob/main/results/target_weight_sensitivity.csv) |
 
+## Cheminformatics (real data)
+
+| Repository | What it demonstrates | Data | Level | Key artefact |
+| :--- | :--- | :--- | :---: | :--- |
+| [`herg-qsar-scaffold-split`](https://github.com/seren-aitchison/herg-qsar-scaffold-split) | hERG (CHEMBL240) pIC₅₀ QSAR with Morgan fingerprints; random split vs. Bemis–Murcko scaffold split; the honest generalisation gap on held-out chemistry | Real (ChEMBL, 9,778 molecules) | **L4** | [`scaffold_vs_random_performance.csv`](https://github.com/seren-aitchison/herg-qsar-scaffold-split/blob/main/results/scaffold_vs_random_performance.csv) |
+
 ## Bioconductor
 
 | Repository | Focus | Level |
