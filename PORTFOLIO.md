@@ -25,13 +25,14 @@ The foundation: how much of a reported result is real, and how evaluation choice
 
 ## 3. Drug discovery & cheminformatics
 
-The deepest theme — a three-study arc on real hERG data, plus structure–activity and ADMET breadth.
+The deepest theme — a four-study arc on real hERG data, plus structure–activity and ADMET breadth.
 
 | Repository | What it demonstrates | Data |
 | :--- | :--- | :--- |
 | [`herg-qsar-scaffold-split`](https://github.com/seren-aitchison/herg-qsar-scaffold-split) | hERG potency QSAR; a random split (R² 0.58) flatters the model, a scaffold split (0.46) is honest | Real |
 | [`herg-gnn-vs-fingerprints`](https://github.com/seren-aitchison/herg-gnn-vs-fingerprints) | A fairly-trained graph neural network **loses** to a fingerprint random forest on the same data (scaffold R² 0.37 vs 0.46) | Real |
 | [`herg-conformal-prediction-under-shift`](https://github.com/seren-aitchison/herg-conformal-prediction-under-shift) | Conformal prediction intervals; a 90% guarantee holds at random but covers only 87.5% on a new chemical series | Real |
+| [`herg-active-learning`](https://github.com/seren-aitchison/herg-active-learning) | Active learning on real hERG: the acquisition policies that find the most actives produce the **worst-generalising** models; uncertainty sampling is the compromise | Real |
 | [`admet-multi-endpoint-benchmark`](https://github.com/seren-aitchison/admet-multi-endpoint-benchmark) | 17 ADMET endpoints (all five categories) under scaffold splits; absorption/tox learnable (AUROC ≤ 0.97), PK endpoints hard (Spearman ~0.4) | Real |
 | [`cheminformatics-sar-and-potency-ml`](https://github.com/seren-aitchison/cheminformatics-sar-and-potency-ml) | Chemical-series group CV, applicability domain, activity cliffs, bootstrap descriptor stability | Simulated |
 | [`target-prioritization-and-pathway-scoring`](https://github.com/seren-aitchison/target-prioritization-and-pathway-scoring) | Multi-criteria target scoring with weight-scheme rank sensitivity and pathway enrichment | Simulated |
