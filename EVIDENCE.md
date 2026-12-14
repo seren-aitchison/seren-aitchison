@@ -49,6 +49,12 @@ Simulated data is a deliberate choice for methodology benchmarks: you can only m
 | [`herg-gnn-vs-fingerprints`](https://github.com/seren-aitchison/herg-gnn-vs-fingerprints) | Graph isomorphism network vs Morgan-fingerprint random forest on the same hERG molecules and splits; fair training with scaffold-disjoint early stopping | Real (ChEMBL, 9,778 molecules) | **L4** | [`model_comparison.csv`](https://github.com/seren-aitchison/herg-gnn-vs-fingerprints/blob/main/results/model_comparison.csv) |
 | [`herg-conformal-prediction-under-shift`](https://github.com/seren-aitchison/herg-conformal-prediction-under-shift) | Split-conformal prediction intervals for hERG pIC₅₀; empirical coverage under exchangeable, distribution-shifted, and shift-matched calibration, averaged over five seeds | Real (ChEMBL, 9,778 molecules) | **L4** | [`conformal_coverage.csv`](https://github.com/seren-aitchison/herg-conformal-prediction-under-shift/blob/main/results/conformal_coverage.csv) |
 
+## Protein machine learning (real data)
+
+| Repository | What it demonstrates | Data | Level | Key artefact |
+| :--- | :--- | :--- | :---: | :--- |
+| [`protein-function-esm-vs-composition`](https://github.com/seren-aitchison/protein-function-esm-vs-composition) | ESM-2 protein language-model embeddings vs an amino-acid-composition baseline for enzyme classification; random split vs Pfam-family-held-out split; five seeds | Real (UniProt/Swiss-Prot, 6,000 proteins) | **L4** | [`classification_metrics.csv`](https://github.com/seren-aitchison/protein-function-esm-vs-composition/blob/main/results/classification_metrics.csv) |
+
 ## Bioconductor
 
 | Repository | Focus | Level |
