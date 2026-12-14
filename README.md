@@ -18,6 +18,8 @@ Most models in drug discovery and biology are not let down by the algorithm. The
 
 Each repository here is a runnable pipeline (`run_all.R` / `run_all.py`). Each takes a scientific question from data to figures, and its results are committed so they can be checked. The common thread is **measuring how much of a result is real**.
 
+**New here? Start with the [portfolio index](PORTFOLIO.md)** — all 16 flagship repositories grouped by theme, each in one line.
+
 > **How to read this profile.** Every number below links to the CSV it came from, and each flagship repository re-runs its pipeline and tests these claims on every push. Each repository says whether its data is **real public data** or **simulated** for a controlled benchmark. Nothing here is a wet-lab or clinical claim.
 
 > **📘 Featured case study — [How reliable is a hERG model on new chemistry?](HERG-CASE-STUDY.md)** Three connected studies on 9,778 real ChEMBL molecules show the same bias three ways: point predictions, model choice, and even prediction-interval coverage all look better on random splits than on genuinely new chemistry.
